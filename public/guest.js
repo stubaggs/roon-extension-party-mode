@@ -618,7 +618,9 @@
   function renderNameChip() {
     const name = party && party.guest_name;
     const chip = el('name-chip');
-    chip.textContent = name || t('name.add');
+    chip.textContent = name ? '' : t('name.add');
+    // <bdi>: on a right-to-left page "Sam!" would otherwise read "!Sam".
+    if (name) chip.appendChild(document.createElement('bdi')).textContent = name;
     chip.classList.toggle('named', Boolean(name));
     // Said in full to a screen reader: "Adding as Stu. Change".
     chip.setAttribute('aria-label', name ? `${t('name.adding_as', { name })}. ${t('name.change')}` : t('name.add'));

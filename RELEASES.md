@@ -3,6 +3,23 @@
 What's new in each version of Party Mode, newest first. Roon shows the version you're
 running in its Extensions list.
 
+## 1.4.2 (in progress)
+
+Not released yet.
+
+### Improvements
+
+- A new look for the icon.
+
+### Fixed
+
+- On Arabic and Hebrew pages, a guest's name that ends in punctuation, such as "Sam!", no
+  longer shows as "!Sam" at the top of the guest page.
+
+### Security
+
+- Various security enhancements.
+
 ## 1.4.1 (5b21c60)
 
 Docker image: `stubaggs/roon-extension-party-mode:1.4.1`<br>

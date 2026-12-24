@@ -637,6 +637,8 @@ const display = http.createServer((req, res) => res.end('<!doctype html><title>R
       page.$('nickname-form').requestSubmit();
       await until(() => !visible(page.$('nickname')));
       assert.strictEqual(page.$('name-chip').textContent, 'Sam');
+      // In a <bdi>, so "Sam!" isn't "!Sam" on a right-to-left page.
+      assert.strictEqual(page.$('name-chip').querySelector('bdi').textContent, 'Sam');
       assert.strictEqual(page.$('name-chip').getAttribute('aria-label'), 'Adding as Sam. Change');
       assert.strictEqual(page.window.localStorage.getItem('party_name'), 'Sam');
     } finally {
