@@ -122,8 +122,9 @@ exact fields); a breaking change would go under `/embed/v2/`.
 The QR codes (join, playlist and the guest page's Invite) carry the address on this
 computer that their request reached (`req.socket.localAddress`, never the Host header), so
 a page opened on a second network, such as guest Wi-Fi, gets a code that works there.
-Loopback, `0.0.0.0` and IPv6 fall back to the first non-internal IPv4 address, which
-Roon's status line, the log and About always use.
+Loopback, `0.0.0.0` and IPv6 fall back to `lanAddress()`, which Roon's status line, the log
+and About always use: the address on the interface with the default route
+(`/proc/net/route`, lowest metric), or else the first non-internal IPv4 address.
 
 Roon's link for the extension (`website`, the About page) reaches Roon only with the
 registration, so `lib/startup.js` registers again if the link changed: when the Core
@@ -185,8 +186,8 @@ with no port chosen, does a busy 8338 move to the next free one of the nine afte
 Saving a port that can't be opened keeps the current one. A new port moves the pages at
 once, then the Core connection is dropped so Roon registers the new link (back in Roon's
 list within a minute; see [Known limitations](#known-limitations)). Roon saves every field
-on the first Save, so the variable only matters before that. Links use the machine's first
-non-internal IPv4 address.
+on the first Save, so the variable only matters before that. Links use the computer's main
+network address (`lanAddress()`).
 
 **Roon menu names.** Roon translates its menus and the API doesn't say the language.
 Blank fields are found on the Core: the Tracks category by what it opens into, Profile by
