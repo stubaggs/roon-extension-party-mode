@@ -36,7 +36,7 @@ REM=/home/node/.rem
 ENTRY_FILE="roon-extension-party-mode.json"
 REPOSITORY_URL=${PARTY_MODE_SETUP_REPOSITORY_URL:-https://raw.githubusercontent.com/TheAppgineer/roon-extension-repository/v1.x/repository.json}
 TAGS_URL="https://hub.docker.com/v2/repositories/$IMAGE/tags?page_size=100"
-SETUP_URL=https://raw.githubusercontent.com/stubaggs/roon-extension-party-mode/main/party-mode-setup.sh
+SETUP_URL=https://raw.githubusercontent.com/stubaggs/roon-extension-party-mode/beta/party-mode-setup.sh
 TITLE="Party Mode setup $SETUP_VERSION"
 # The Manager can't finish installing or updating its copy while other
 # containers' names contain its container's name (it looks its copy up by part

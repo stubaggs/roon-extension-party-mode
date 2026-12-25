@@ -7,6 +7,9 @@ running in its Extensions list.
 
 Not released yet.
 
+Latest beta: 1.4.2-beta.1<br>
+Code fingerprint: `718330cb08ac`
+
 ### Improvements
 
 - A new look for the icon.
