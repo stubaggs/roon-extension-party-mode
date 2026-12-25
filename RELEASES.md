@@ -8,7 +8,10 @@ running in its Extensions list.
 Not released yet.
 
 Latest beta: 1.4.2-beta.2<br>
-Code fingerprint: `4cea48360886`
+Image built: 2026-12-25 4b6aaa4<br>
+Code fingerprint: `4cea48360886`<br>
+Docker image: `stubaggs/roon-extension-party-mode:1.4.2-beta.2`<br>
+Docker sha256: `38c477cc3aa6e0bbd762d1b59f35e694f7ac6285b0c7498eec89ee921bdfa862`
 
 ### Improvements
 
