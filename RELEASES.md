@@ -25,6 +25,7 @@ Docker sha256: `cc6690289d437d83c1e91796d791eeaf1417cf15167700043ac1e3aa76ab133b
 ### Security
 
 - Various security enhancements.
+- The Docker image now uses Alpine Linux 3.25.
 
 ## 1.4.1 (5b21c60)
 
