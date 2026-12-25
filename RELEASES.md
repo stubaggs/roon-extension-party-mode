@@ -19,6 +19,7 @@ Not released yet.
 ### Security
 
 - Various security enhancements.
+- The Docker image now uses Alpine Linux 3.25.
 
 ## 1.4.1 (5b21c60)
 
