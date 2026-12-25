@@ -15,6 +15,7 @@ Not released yet.
 
 - On Arabic and Hebrew pages, a guest's name that ends in punctuation, such as "Sam!", no
   longer shows as "!Sam" at the top of the guest page.
+- On a computer with several networks, Party Mode's links use the main network's address.
 
 ### Security
 

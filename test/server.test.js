@@ -1314,6 +1314,51 @@ const set = (values) => Object.assign(roon.settings, values);
     }
   });
 
+  await check("links use the main network's address: the default route's, else the first", () => {
+    const ip = (address, more) => Object.assign({ family: 'IPv4', internal: false, address }, more);
+    const route = (name, destination, metric, { flags = '0003', mask = '00000000' } = {}) =>
+      [name, destination, '010200C0', flags, '0', '0', metric, mask, '0', '0', '0'].join('\t');
+    const file = (...rows) => ['Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT', ...rows, ''].join('\n');
+    const lo = [ip('127.0.0.1', { internal: true })];
+    // A hotspot listed before the main network, and a guest network after it.
+    const several = {
+      lo,
+      wlan0: [ip('192.0.2.65')],
+      br0: [{ family: 'IPv6', internal: false, address: 'fe80::1' }, ip('192.0.2.10'), ip('192.0.2.11')],
+      'eth0.20': [ip('192.0.2.130')]
+    };
+    const hotspot = route('wlan0', '400200C0', 0, { flags: '0001', mask: 'C0FFFFFF' });
+    assert.strictEqual(lanAddress(several, file(hotspot, route('br0', '00000000', 100))), '192.0.2.10');
+    assert.strictEqual(
+      lanAddress(several, file(route('eth0.20', '00000000', 1000), route('br0', '00000000', 200), route('wlan0', '00000000', 600))),
+      '192.0.2.10', 'the lowest metric, as a number'
+    );
+    assert.strictEqual(
+      lanAddress(several, file(route('eth0.20', '00000000', 0, { flags: '0002' }), route('br0', '00000000', 100))),
+      '192.0.2.10', 'a route that is down does not count'
+    );
+    assert.strictEqual(
+      lanAddress(several, file(route('eth0.20', '00000000', 0, { mask: '00000080' }), route('br0', '00000000', 100))),
+      '192.0.2.10', 'half of all addresses is not a default route'
+    );
+    // Otherwise the first address, as without routes.
+    const first = {
+      'no file': '',
+      'no default route': file(hotspot),
+      'not a route file': 'Iface\n\nbr0 00000000\nbr0\t00000000\t0\t0003\t0\t0\tx\t00000000\n\0',
+      'an interface that is not there': file(route('ppp0', '00000000', 0)),
+      'an interface with no IPv4 address': file(route('tun0', '00000000', 0), route('br0', '00000000', 100))
+    };
+    const withTunnel = Object.assign({}, several, { tun0: [{ family: 'IPv6', internal: false, address: 'fe80::2' }] });
+    for (const [why, routes] of Object.entries(first)) assert.strictEqual(lanAddress(withTunnel, routes), '192.0.2.65', why);
+    for (const routes of ['', file(route('eth0', '00000000', 100))]) {
+      assert.strictEqual(lanAddress({ lo, eth0: [ip('192.0.2.10')] }, routes), '192.0.2.10', 'one network');
+      assert.strictEqual(lanAddress({ lo }, routes), '127.0.0.1', 'no network');
+    }
+    // A page opened on the hotspot still gets the hotspot's address in its codes.
+    assert.strictEqual(qrAddress('192.0.2.65'), '192.0.2.65');
+  });
+
   await check('the QR codes ignore the Host header', async () => {
     set({ enabled: false, playlist_download: 'qr' });
     // fetch won't send a Host of our choosing, so plain http.
